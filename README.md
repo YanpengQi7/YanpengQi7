@@ -1,7 +1,7 @@
 <h1 align="center">Hi, I'm Yanpeng 👋</h1>
 
 <p align="center">
-  <b>SDE building production AI systems — RAG pipelines, agent workflows, and full-stack products.</b><br/>
+  <b>Senior SRE @ Instacart · building production AI systems — RAG pipelines, agent workflows, and AI copilots for on-call.</b><br/>
   <b>Eval-first: I measure my AI systems, then I measure the evals themselves.</b><br/>
   <sub>Based in Greater Seattle · Turning ambiguous problems into reliable, <i>verified</i> systems — and publishing what the numbers actually say.</sub>
 </p>
