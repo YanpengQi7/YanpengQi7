@@ -39,9 +39,9 @@
 
 ### 🚀 Featured Project
 
-#### 🛡️ [AI Reliability Copilot](https://github.com/YanpengQi7/ai-reliability-copilot) &nbsp; [![Demo](https://img.shields.io/badge/Live-Demo-success?style=flat-square)](https://ai-reliability-copilot.vercel.app)
+#### 🛡️ [AI Reliability Copilot](https://github.com/YanpengQi7/ai-reliability-copilot) &nbsp; [![Stars](https://img.shields.io/github/stars/YanpengQi7/ai-reliability-copilot?style=flat-square&logo=github&label=stars)](https://github.com/YanpengQi7/ai-reliability-copilot/stargazers) [![Demo](https://img.shields.io/badge/Live-Demo-success?style=flat-square)](https://ai-reliability-copilot.vercel.app) [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://github.com/YanpengQi7/ai-reliability-copilot/blob/main/LICENSE)
 
-Turns a production incident — alerts, logs, on-call notes — into a structured **9-section reliability report** (severity, ranked root-cause hypotheses, mitigation with rollback, postmortem). Ships as a web app, an **MCP server**, and a **CLI**.
+Paste an alert. A **read-only agent** pulls metrics, logs, deploys and runbooks, then returns a **cited diagnosis**: severity, ranked root-cause hypotheses, mitigation with rollback, and a postmortem draft. Every claim links to its evidence. Ships as a web app, an **MCP server**, and a **CLI**.
 
 But the product isn't the point — **the eval pipeline is**: every prompt change is scored by an LLM-as-judge across a fixed scenario suite, with repeats and error bars. I treat my own AI like a system under test, and I publish what the numbers say even when it's unflattering:
 
@@ -50,6 +50,8 @@ But the product isn't the point — **the eval pipeline is**: every prompt chang
 > 🔬 **Cross-checked the judge against an independent model** (DeepSeek-judges-DeepSeek vs. Claude Sonnet 4.6). The same-family judge inflates overall scores by **+0.24 / 5 (~5%)** — concentrated in the *soft* dimensions (actionability, completeness), **zero on safety** (90% exact agreement). I had *guessed* 10–20%; measuring showed I'd overestimated.
 
 `Next.js 16` · `TypeScript` · `Vercel AI SDK` · `DeepSeek` · `Supabase / pgvector` · `MCP` · `Cross-model eval`
+
+**[⭐ Star it on GitHub](https://github.com/YanpengQi7/ai-reliability-copilot)** if you work on-call or build LLM evals — it helps other engineers find it.
 
 ---
 
@@ -112,10 +114,11 @@ AI SRE knowledge compiler — turns a codebase into source-grounded runbooks, de
 
 ### ✍️ Recent Writing
 
+- 🆕 [I thought my prompt tuning raised quality 4%. Then I added repeats — it was noise.](https://yanpengqi.com/blog/i-thought-my-prompt-tuning-raised-quality-4-percent-it-was-noise)
 - 📖 [RAG quality is mostly retrieval design](https://yanpengqi.com/blog/rag-quality-is-mostly-retrieval-design)
 - 📖 [Agent systems need evals before they need more tools](https://yanpengqi.com/blog/agent-systems-need-evals-before-they-need-more-tools)
 - 📖 [Model routing is a product decision, not just an optimization](https://yanpengqi.com/blog/model-routing-is-a-product-decision-not-just-an-optimization)
-- 📖 [Capacity planning for AI products starts with traffic shape](https://yanpengqi.com/blog/capacity-planning-for-ai-products-starts-with-traffic-shape)
+- 📚 [All posts →](https://yanpengqi.com/blog)
 
 ---
 
