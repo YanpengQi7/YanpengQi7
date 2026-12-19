@@ -16,40 +16,29 @@
 
 ---
 
-### 🛠️ Tech I reach for
-
-<p>
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Next.js-000?style=flat-square&logo=nextdotjs&logoColor=white"/>
-  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB"/>
-  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Postgres-4169E1?style=flat-square&logo=postgresql&logoColor=white"/>
-  <img src="https://img.shields.io/badge/pgvector-336791?style=flat-square&logo=postgresql&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Vercel-000?style=flat-square&logo=vercel&logoColor=white"/>
-  <img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Anthropic-D97757?style=flat-square&logo=anthropic&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Vercel%20AI%20SDK-000?style=flat-square&logo=vercel&logoColor=white"/>
-  <img src="https://img.shields.io/badge/MCP-6E56CF?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white"/>
-</p>
-
----
-
 ### 🚀 Featured Project
 
 #### 🛡️ [AI Reliability Copilot](https://github.com/YanpengQi7/ai-reliability-copilot) &nbsp; [![Stars](https://img.shields.io/github/stars/YanpengQi7/ai-reliability-copilot?style=flat-square&logo=github&label=stars)](https://github.com/YanpengQi7/ai-reliability-copilot/stargazers) [![Demo](https://img.shields.io/badge/Live-Demo-success?style=flat-square)](https://ai-reliability-copilot.vercel.app) [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://github.com/YanpengQi7/ai-reliability-copilot/blob/main/LICENSE)
 
-Paste an alert. A **read-only agent** pulls metrics, logs, deploys and runbooks, then returns a **cited diagnosis**: severity, ranked root-cause hypotheses, mitigation with rollback, and a postmortem draft. Every claim links to its evidence. Ships as a web app, an **MCP server**, and a **CLI**.
+Paste an alert. A **read-only agent** gathers evidence and returns a **cited diagnosis**: severity, ranked root-cause hypotheses, mitigation with rollback, and a postmortem draft. Self-hosted deployments can read live **Prometheus** metrics and **Loki** logs; the public demo uses sample scenarios. Available as a web app, an **MCP server**, and a **CLI**.
 
-But the product isn't the point — **the eval pipeline is**: every prompt change is scored by an LLM-as-judge across a fixed scenario suite, with repeats and error bars. I treat my own AI like a system under test, and I publish what the numbers say even when it's unflattering:
+I treat my own AI like a system under test. I loaded telemetry from **10 simulated faults** into real Prometheus and Loki servers and checked whether it ranked the true cause first:
+
+| | True cause ranked first | Median time | Estimated cost per run |
+|---|---:|---:|---:|
+| Agent, before fixes | 16 / 29 runs | 9.8 s | $0.0106 |
+| **Agent, after fixes** | **24 / 29 runs** | 9.7 s | $0.0082 |
+| Single call with all the evidence | 24 / 30 runs | 4.0 s | $0.0023 |
+
+The test exposed two bugs in how evidence reached the model. It also showed that **my agent loop did not beat a single call**, which was faster and cheaper. [Method, failures and limits →](https://github.com/YanpengQi7/ai-reliability-copilot/blob/main/notes/reports/live-fault-eval.md)
+
+Earlier findings from the same project:
 
 > 📉 **Found that prompt v1 / v2 / v3 differences were statistical noise**, not improvement — the within-cell std was larger than every between-version delta. Caught myself before shipping a "+0.16 quality win" that was sampling noise.
 >
 > 🔬 **Cross-checked the judge against an independent model** (DeepSeek-judges-DeepSeek vs. Claude Sonnet 4.6). The same-family judge inflates overall scores by **+0.24 / 5 (~5%)** — concentrated in the *soft* dimensions (actionability, completeness), **zero on safety** (90% exact agreement). I had *guessed* 10–20%; measuring showed I'd overestimated.
 
-`Next.js 16` · `TypeScript` · `Vercel AI SDK` · `DeepSeek` · `Supabase / pgvector` · `MCP` · `Cross-model eval`
+`Next.js 16` · `TypeScript` · `Vercel AI SDK` · `DeepSeek` · `Prometheus` · `Loki` · `Supabase / pgvector` · `MCP` · `Cross-model eval`
 
 **[⭐ Star it on GitHub](https://github.com/YanpengQi7/ai-reliability-copilot)** if you work on-call or build LLM evals — it helps other engineers find it.
 
@@ -99,6 +88,27 @@ AI SRE knowledge compiler — turns a codebase into source-grounded runbooks, de
 </td>
 </tr>
 </table>
+
+---
+
+### 🛠️ Tech I reach for
+
+<p>
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Next.js-000?style=flat-square&logo=nextdotjs&logoColor=white"/>
+  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB"/>
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Postgres-4169E1?style=flat-square&logo=postgresql&logoColor=white"/>
+  <img src="https://img.shields.io/badge/pgvector-336791?style=flat-square&logo=postgresql&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Vercel-000?style=flat-square&logo=vercel&logoColor=white"/>
+  <img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Anthropic-D97757?style=flat-square&logo=anthropic&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Vercel%20AI%20SDK-000?style=flat-square&logo=vercel&logoColor=white"/>
+  <img src="https://img.shields.io/badge/MCP-6E56CF?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white"/>
+</p>
 
 ---
 
