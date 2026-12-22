@@ -129,16 +129,6 @@ AI SRE knowledge compiler — turns a codebase into source-grounded runbooks, de
 
 ---
 
-### 📊 GitHub Stats
-
-<p align="center">
-  <img alt="GitHub metrics" src="https://raw.githubusercontent.com/YanpengQi7/YanpengQi7/main/github-metrics.svg"/>
-</p>
-
-<sub align="center">Self-hosted via <a href="https://github.com/lowlighter/metrics">lowlighter/metrics</a> — refreshed daily by GitHub Actions, served straight from this repo (no rate-limited third-party instance).</sub>
-
----
-
 ### ✍️ Recent Writing
 
 - 🆕 [I thought my prompt tuning raised quality 4%. Then I added repeats — it was noise.](https://yanpengqi.com/blog/i-thought-my-prompt-tuning-raised-quality-4-percent-it-was-noise)
