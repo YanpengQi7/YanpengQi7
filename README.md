@@ -44,6 +44,23 @@ Earlier findings from the same project:
 
 ---
 
+### 💥 Breaking things on purpose
+
+#### [outage-proof](https://github.com/YanpengQi7/outage-proof) &nbsp; [![CI](https://img.shields.io/github/actions/workflow/status/YanpengQi7/outage-proof/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/YanpengQi7/outage-proof/actions) [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://github.com/YanpengQi7/outage-proof/blob/main/LICENSE)
+
+Your database restarts for three seconds. Does your app come back? This CLI starts a copy of a Node.js app, breaks each service it connects to, and shows what goes down with it. After a fix, it repeats the same outage to prove the fix works. No code changes, no config, no dependencies.
+
+I ran it on five database-backed open-source apps. Two of them crashed and stayed down:
+
+| Project | What I found | Status |
+|---|---|---|
+| **NodeBB** | A short PostgreSQL outage crashed the forum, and its supervisor no longer restarted it. | [Issue](https://github.com/NodeBB/NodeBB/issues/15277) · [![PR](https://img.shields.io/github/pulls/detail/state/NodeBB/NodeBB/15278?style=flat-square&label=PR)](https://github.com/NodeBB/NodeBB/pull/15278) |
+| **Directus** | Losing Redis ended the process: the log line about the failure was itself sent to Redis. | [![Issue](https://img.shields.io/github/issues/detail/state/directus/directus/28634?style=flat-square&label=issue)](https://github.com/directus/directus/issues/28634) |
+
+`Node.js` · `Fault injection` · `Chaos engineering` · `SRE`
+
+---
+
 ### 🧰 More Projects
 
 <table>
