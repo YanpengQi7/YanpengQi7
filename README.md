@@ -54,7 +54,7 @@ I ran it on five database-backed open-source apps. Two of them crashed and staye
 
 | Project | What I found | Status |
 |---|---|---|
-| **NodeBB** | A short PostgreSQL outage crashed the forum, and its supervisor no longer restarted it. | [Issue](https://github.com/NodeBB/NodeBB/issues/15277) · [![PR](https://img.shields.io/github/pulls/detail/state/NodeBB/NodeBB/15278?style=flat-square&label=PR)](https://github.com/NodeBB/NodeBB/pull/15278) |
+| **NodeBB** | A short PostgreSQL outage crashed the forum, and its supervisor no longer restarted it. | **Fix merged**, planned for 4.17.2 · [Issue](https://github.com/NodeBB/NodeBB/issues/15277) · [![PR](https://img.shields.io/github/pulls/detail/state/NodeBB/NodeBB/15278?style=flat-square&label=PR)](https://github.com/NodeBB/NodeBB/pull/15278) |
 | **Directus** | Losing Redis ended the process: the log line about the failure was itself sent to Redis. | [![Issue](https://img.shields.io/github/issues/detail/state/directus/directus/28634?style=flat-square&label=issue)](https://github.com/directus/directus/issues/28634) |
 
 `Node.js` · `Fault injection` · `Chaos engineering` · `SRE`
