@@ -22,6 +22,8 @@ A probe that the engine itself must answer (`/health_generate`) took the pod out
 
 **[outage-proof](https://github.com/YanpengQi7/outage-proof)**: a command line tool that starts a copy of a Node.js app, breaks each service it connects to, and shows what else goes down. After a fix, it repeats the same outage.
 
+**[bowout](https://github.com/YanpengQi7/bowout)**: an npm package that shuts down a Node.js service step by step, on time, and says which step got stuck. Tested against real Postgres and Redis while they are frozen. [Demo](https://yanpengqi7.github.io/bowout/).
+
 **[mcp-recall](https://github.com/YanpengQi7/mcp-recall)**: local memory for Claude Code over MCP. SQLite and local embeddings, no API keys.
 
 ## Fixes and findings in other projects
