@@ -24,6 +24,8 @@ A probe that the engine itself must answer (`/health_generate`) took the pod out
 
 **[bowout](https://github.com/YanpengQi7/bowout)**: an npm package that shuts down a Node.js service step by step, on time, and says which step got stuck. Tested against real Postgres and Redis while they are frozen. [Demo](https://yanpengqi7.github.io/bowout/).
 
+**[flake8-tmo](https://github.com/YanpengQi7/flake8-tmo)**: finds Python database, Redis and network clients that were created without a timeout and can wait forever. Try it with `uvx flake8-tmo .`. It led me to the Airflow problem below.
+
 **[mcp-recall](https://github.com/YanpengQi7/mcp-recall)**: local memory for Claude Code over MCP. SQLite and local embeddings, no API keys.
 
 ## Fixes and findings in other projects
@@ -32,9 +34,11 @@ A probe that the engine itself must answer (`/health_generate`) took the pod out
 | --- | --- | --- |
 | NodeBB | A short PostgreSQL outage crashed the forum, and nothing restarted it | [Merged](https://github.com/NodeBB/NodeBB/pull/15278) |
 | AIBrix | The health check did not notice a stuck vLLM engine | [Docs merged](https://github.com/vllm-project/aibrix/pull/3990) |
+| RealtimeSTT | Cancelling a transcription could freeze its bundled server, including the health check | [Merged](https://github.com/KoljaB/RealtimeSTT/pull/361) |
 | FastGPT | A MongoDB outage logged users out when they reloaded | [Fixed by the maintainers](https://github.com/labring/FastGPT/issues/9235) |
 | LiteLLM | When one server is down, the gateway can switch off the last working one | [In review](https://github.com/BerriAI/litellm/pull/61165) |
 | llm-d | The readiness probe in the docs does not notice a stuck engine | [In review](https://github.com/llm-d/llm-d/pull/3389) |
+| Apache Airflow | FTP connections have no timeout, so a task can wait forever for a server that stops responding | [In review](https://github.com/apache/airflow/pull/80116) |
 
 ## Writing
 
