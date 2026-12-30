@@ -33,6 +33,7 @@ A probe that the engine itself must answer (`/health_generate`) took the pod out
 | Project | What I found | Status |
 | --- | --- | --- |
 | NodeBB | A short PostgreSQL outage crashed the forum, and nothing restarted it | [Merged](https://github.com/NodeBB/NodeBB/pull/15278) |
+| Feast | With MySQL, simultaneous requests failed, and a few returned another entity's values | [Merged](https://github.com/feast-dev/feast/pull/7545) |
 | AIBrix | The health check did not notice a stuck vLLM engine | [Docs merged](https://github.com/vllm-project/aibrix/pull/3990) |
 | awesome-prometheus-alerts | The vLLM alerts missed a server that answers 200 but makes no tokens | [Merged](https://github.com/samber/awesome-prometheus-alerts/pull/717) |
 | RealtimeSTT | Cancelling a transcription could freeze its bundled server, including the health check | [Merged](https://github.com/KoljaB/RealtimeSTT/pull/361) |
