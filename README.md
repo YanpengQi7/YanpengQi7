@@ -26,8 +26,6 @@ A probe that the engine itself must answer (`/health_generate`) took the pod out
 
 **[flake8-tmo](https://github.com/YanpengQi7/flake8-tmo)**: finds Python database, Redis and network clients that were created without a timeout and can wait forever. Try it with `uvx flake8-tmo .`. It led me to the Airflow problem below.
 
-**[mcp-recall](https://github.com/YanpengQi7/mcp-recall)**: incident and runbook memory for Claude Code. SQLite and local embeddings, no API keys.
-
 ## Fixes and findings in other projects
 
 | Project | What I found | Status |
